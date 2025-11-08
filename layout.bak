@@ -1,0 +1,79 @@
+(defcfg
+  	input  (device-file "/dev/input/by-path/platform-i8042-serio-0-event-kbd")
+  	output (uinput-sink "My KMonad output")
+  cmp-seq ralt    ;; Set the compose key to `RightAlt'
+  
+  ;; For Windows
+  ;; input  (low-level-hook)
+  ;; output (send-event-sink)
+
+  fallthrough false
+
+  allow-cmd true
+)
+
+
+
+(defsrc
+  `    1    2    3    4    5    6    7    8    9    0    -    =   bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \   end pgdn 
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft            
+  lctl lmet lalt           spc            ralt cmp  rctl      up 
+                                                         left down right
+)
+
+(defalias
+  sym  (tap-hold 400 spc (layer-toggle numsymb))
+  bsp  (tap-hold 400 bspc (around lctl bspc))
+    
+    ctl_a (tap-hold-next-release 400 a lctl)
+    alt_s (tap-hold-next-release 400 s lalt)
+    met_d (tap-hold-next-release 400 d lmet)
+    sft_f (tap-hold-next-release 400 f lsft)
+
+    sft_j (tap-hold-next-release 400 j rsft)
+    met_k (tap-hold-next-release 400 k rmet)
+    alt_l (tap-hold-next-release 400 l lalt)
+    ctl_; (tap-hold-next-release 400 ; rctl) 
+
+    l1 (tap-hold-next-release 400 $ lctl)
+    l2 (tap-hold-next-release 400 + lalt)
+    l3 (tap-hold-next-release 400 \( lmet)
+    l4 (tap-hold-next-release 400 \) lsft)
+
+    r1 (tap-hold-next-release 400 - rsft)
+    r2 (tap-hold-next-release 400 = rmet)
+    r3 (tap-hold-next-release 400 \_ lalt)
+    r4 (tap-hold-next-release 400 * rctl) 
+
+
+)
+
+(deflayer qwerty
+  `   1    2    3    4    5    6    7    8    9    0    -    =   bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [  ]   \  _    _
+  esc @ctl_a @alt_s @met_d @sft_f g h @sft_j @met_k @alt_l @ctl_;  '   ret   
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  lctl @met_d lalt           @sym           ralt cmp  rctl        up 
+                                                            left down right
+)
+
+(deflayer template
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _              _              _    _    _           _ 
+                                                              _ _ _
+)
+
+
+(deflayer numsymb
+  _    _    _    _    _    _    _    _    _    _    _     _  _   _
+  _    1    2    3    4    5    6    7    8    9    0     \   _   _    _    _
+  _    @l1  @l2  @l3  @l4  @    |    @r1  @r2  @r3  @r4   '   _    
+  _    !    #    {    }    ~    &    [    ]    %    ^     _    
+  lsft    _    _              _              _    _    _          _
+                                                                _ _ _
+)
